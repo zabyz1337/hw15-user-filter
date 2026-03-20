@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import UserList from "./components/UserList";
 
 function App() {
@@ -12,6 +12,15 @@ function App() {
   ];
 
   const [filter, setFilter] = useState("");
+
+  const filterUsers = useCallback(
+    (text) => {
+      return userList.filter((user) =>
+        user.name.toLowerCase().includes(text.toLowerCase()),
+      );
+    },
+    [userList],
+  );
 
   return (
     <div style={styles.container}>
