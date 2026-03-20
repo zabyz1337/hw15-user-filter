@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import UserList from "./components/UserList";
 
 function App() {
@@ -11,9 +11,20 @@ function App() {
     { id: 6, name: "Sofia" },
   ];
 
+  const [filter, setFilter] = useState("");
+
   return (
     <div style={styles.container}>
       <h1>User Filter App</h1>
+
+      <input
+        type="text"
+        placeholder="Filter by name"
+        value={filter}
+        onChange={(event) => setFilter(event.target.value)}
+        style={styles.input}
+      />
+
       <UserList users={userList} />
     </div>
   );
@@ -24,6 +35,13 @@ const styles = {
     maxWidth: "500px",
     margin: "40px auto",
     fontFamily: "Arial, sans-serif",
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    marginBottom: "20px",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
   },
 };
 
