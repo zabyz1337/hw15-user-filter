@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import UserList from "./components/UserList";
 
 function App() {
@@ -22,6 +22,10 @@ function App() {
     [userList],
   );
 
+  const filteredUsers = useMemo(() => {
+    return filterUsers(filter);
+  }, [filter, filterUsers]);
+
   return (
     <div style={styles.container}>
       <h1>User Filter App</h1>
@@ -34,7 +38,7 @@ function App() {
         style={styles.input}
       />
 
-      <UserList users={userList} />
+      <UserList users={filteredUsers} />
     </div>
   );
 }
